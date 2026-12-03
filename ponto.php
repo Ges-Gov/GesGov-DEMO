@@ -29,8 +29,9 @@ $imagem = !empty($ponto['imagem'])
     color:white;
     padding:80px 0;
 }
+/* 11/11/2026: 56px fixos partiam nomes compridos a meio no telemóvel («Governador/es»); escala com o ecrã */
 .ponto-detalhe-hero h1{
-    font-size:56px;
+    font-size:clamp(30px, 8.2vw, 56px);
     margin:0 0 15px;
 }
 .ponto-detalhe-hero p{
