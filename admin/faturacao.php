@@ -4,9 +4,10 @@
  * e a fatura-recibo. A emissão, as notas de crédito e a conferência ficam na Faturação; aqui só se acompanha.
  */
 $adminPageTitle = "Pagamentos do Balcão Virtual";
-$adminActive = "faturacao";
+$adminActive = "balcao";
 require_once "includes/header.php";
 require_once __DIR__ . "/../includes/faturacao_api.php";
+require_once __DIR__ . "/includes/balcao_abas.php";
 
 $filtro = $_GET['estado'] ?? '';
 $filtros = ['' => 'Todos', 'A_AGUARDAR_PAGAMENTO' => 'Por pagar', 'PAGO' => 'Pagos', 'RECUSADO' => 'Recusados', 'CANCELADO' => 'Cancelados', 'ERRO' => 'Por gerar'];

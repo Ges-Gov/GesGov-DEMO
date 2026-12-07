@@ -1,4 +1,5 @@
-/* Balcão Virtual (CORE, 07/12/2026): balcao-virtual.php e balcao-pedido.php. Cores só por variáveis do tema. */
+/* Balcão Virtual (CORE, 07/12/2026): balcao-virtual.php e balcao-pedido.php. Cores só por variáveis do tema
+   (as do Multibanco e do MB WAY são das marcas de pagamento, não da freguesia). */
 .balcao-hero{
     background:linear-gradient(135deg, var(--cor-principal), color-mix(in srgb, var(--cor-principal) 55%, #000) 75%);
     color:#fff;padding:84px 0 104px;
@@ -15,26 +16,45 @@
 .balcao-card p,.balcao-lado p{font-size:16px;line-height:1.6;}
 .balcao-grelha{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;align-items:start;}
 .balcao-lado{padding:28px;position:sticky;top:110px;}
-.balcao-lado h3{font-size:18px;margin:20px 0 6px;}
+.balcao-lado h3{font-size:18px;margin:22px 0 10px;}
 
 .balcao-intro{margin-bottom:22px;}
 .balcao-intro p{margin:0;color:#334155;}
-.balcao-lista{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;}
-.balcao-doc{background:#fff;border-radius:22px;box-shadow:0 16px 40px rgba(15,23,42,.08);padding:26px;display:flex;flex-direction:column;gap:10px;}
-.balcao-doc__topo{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
-.balcao-doc h3{font-size:20px;margin:0;line-height:1.3;}
-.balcao-doc p{margin:0;color:#334155;font-size:16px;line-height:1.55;}
-.balcao-doc .balcao-botao{margin-top:auto;align-self:flex-start;}
-.balcao-preco{flex-shrink:0;font-weight:800;font-size:16px;padding:6px 12px;border-radius:999px;
-    background:color-mix(in srgb, var(--cor-principal) 10%, #fff);color:color-mix(in srgb, var(--cor-principal) 85%, #000);}
-.balcao-preco--gratis{background:#dcfce7;color:#14532d;}
+.balcao-intro__texto{margin:0 0 4px;color:#334155;}
 .balcao-doc__dados{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px;line-height:1.5;}
 .balcao-doc__dados dt{font-weight:700;color:#334155;}
 .balcao-doc__dados dd{margin:0;color:#1e293b;overflow-wrap:anywhere;}
 .balcao-nota{font-size:15px;color:#475569;line-height:1.55;}
-.balcao-nota a,.balcao-card p a:not(.balcao-botao),.balcao-check a{color:var(--cor-principal);text-decoration:underline;}
+.balcao-nota a,.balcao-card p a:not(.balcao-botao),.balcao-check a,.balcao-lado p a{color:var(--cor-principal);text-decoration:underline;}
 .balcao-shell>.container>.balcao-nota{margin-top:22px;}
 
+/* ---- Lista dos documentos (com pesquisa) ---- */
+.balcao-busca{position:relative;margin:18px 0 6px;}
+.balcao-busca label{display:block;font-weight:700;font-size:15px;color:#1e293b;margin-bottom:6px;}
+.balcao-busca__campo{position:relative;}
+.balcao-busca__campo .bi{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#475569;font-size:18px;pointer-events:none;}
+.balcao-busca input{width:100%;box-sizing:border-box;min-height:52px;border:1px solid #94a3b8;border-radius:14px;padding:12px 16px 12px 46px;
+    font:inherit;font-size:17px;background:#f8fafc;}
+.balcao-busca input:focus{outline:3px solid color-mix(in srgb, var(--cor-principal) 45%, #fff);outline-offset:1px;border-color:var(--cor-principal);background:#fff;}
+.balcao-docs{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #e2e8f0;}
+.balcao-docs>li{border-bottom:1px solid #e2e8f0;}
+.balcao-docs__linha{display:flex;align-items:center;gap:18px;padding:18px 12px;margin:0 -12px;border-radius:16px;text-decoration:none;color:inherit;min-height:72px;
+    transition:background-color .15s ease;}
+.balcao-docs__linha:hover{background:color-mix(in srgb, var(--cor-principal) 6%, #fff);}
+.balcao-docs__linha:focus-visible{outline:3px solid var(--cor-principal);outline-offset:2px;}
+.balcao-docs__ico{width:52px;height:52px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;font-size:24px;
+    background:color-mix(in srgb, var(--cor-principal) 11%, #fff);color:color-mix(in srgb, var(--cor-principal) 88%, #000);}
+.balcao-docs__texto{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;}
+.balcao-docs__nome{font-size:18px;font-weight:800;color:#0f172a;line-height:1.3;}
+.balcao-docs__linha:hover .balcao-docs__nome{color:var(--cor-principal);text-decoration:underline;text-underline-offset:3px;}
+.balcao-docs__desc{font-size:15px;color:#475569;line-height:1.5;}
+.balcao-docs__etq{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+.balcao-docs__seta{font-size:20px;color:#64748b;flex-shrink:0;transition:transform .15s ease;}
+.balcao-docs__linha:hover .balcao-docs__seta{transform:translateX(3px);color:var(--cor-principal);}
+.balcao-docs__vazio{margin:18px 0 0;padding:18px;border-radius:14px;background:#f8fafc;color:#334155;}
+@media (prefers-reduced-motion:reduce){.balcao-docs__linha,.balcao-docs__seta{transition:none;}}
+
+/* ---- Botões ---- */
 .balcao-botao{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border:0;border-radius:14px;
     background:var(--cor-principal);color:#fff;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;font-family:inherit;}
 .balcao-botao:hover{background:color-mix(in srgb, var(--cor-principal) 82%, #000);color:#fff;}
@@ -43,32 +63,91 @@
 .balcao-botao--sec:hover{background:color-mix(in srgb, var(--cor-principal) 8%, #fff);color:var(--cor-principal);}
 .balcao-botao--grande{width:100%;min-height:54px;font-size:18px;margin-top:18px;}
 .balcao-botao[disabled]{opacity:.7;cursor:progress;}
+.balcao-acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+.balcao-acoes form{margin:0;}
 
+/* ---- Formulário do pedido: uma página com secções numeradas ---- */
 .balcao-voltar{margin:0 0 14px;}
 .balcao-voltar a{color:var(--cor-principal);font-weight:700;text-decoration:underline;}
 .balcao-form{display:flex;flex-direction:column;gap:16px;}
-.balcao-form__titulo{font-size:20px!important;margin:14px 0 0!important;padding-top:14px;border-top:1px solid #e2e8f0;}
+.balcao-form__titulo{display:flex;align-items:center;gap:12px;font-size:21px!important;margin:18px 0 0!important;padding-top:22px;border-top:1px solid #e2e8f0;}
 .balcao-form .form-nota+.balcao-form__titulo{border-top:0;padding-top:0;margin-top:0!important;}
+.balcao-form__num{width:34px;height:34px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:17px;font-weight:800;
+    background:var(--cor-principal);color:#fff;}
 .balcao-form input[type=text],.balcao-form input[type=email],.balcao-form input[type=tel],.balcao-form textarea{
     width:100%;box-sizing:border-box;border:1px solid #94a3b8;border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:#fff;min-height:48px;}
 .balcao-form textarea{min-height:120px;resize:vertical;}
 .balcao-form input[readonly]{background:#f1f5f9;}
 .balcao-form input:focus,.balcao-form textarea:focus{outline:3px solid color-mix(in srgb, var(--cor-principal) 45%, #fff);outline-offset:1px;border-color:var(--cor-principal);}
-.balcao-form input[type=file]{font-size:15px;}
 .balcao-ajuda{font-size:14px!important;color:#475569;margin:0;line-height:1.45!important;}
 .balcao-isco{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 
+/* Telemóvel com país: bandeira + indicativo à esquerda; a lista do browser está por cima, invisível */
+/* O <input> do número ocupa a largura toda (a etiqueta fica por cima dele — o avaliador da AMA mede isso); o país fica
+   por dentro, à esquerda, por cima do espaço reservado no início do campo. */
+.tel-pais{position:relative;}
+.tel-pais__pais{position:absolute;left:1px;top:1px;bottom:1px;z-index:1;width:122px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px 0 14px;
+    border-right:1px solid #cbd5e1;background:#f8fafc;border-radius:11px 0 0 11px;}
+.tel-pais__bandeira{width:24px;height:18px;border-radius:3px;box-shadow:0 0 0 1px rgba(15,23,42,.15);object-fit:cover;}
+.tel-pais__indicativo{font-weight:700;font-size:16px;color:#0f172a;font-variant-numeric:tabular-nums;}
+.tel-pais__pais .bi{font-size:12px;color:#475569;margin-left:auto;}
+.tel-pais__lista{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;border:0;}
+.tel-pais__pais:has(.tel-pais__lista:focus-visible){outline:3px solid var(--cor-principal);outline-offset:-3px;}
+.balcao-form .tel-pais input[type=tel]{padding-left:136px;}
+
+/* Anexos: zona de arrastar */
+.balcao-zona{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:20px 20px;border:2px dashed #94a3b8;border-radius:18px;
+    background:#f8fafc;transition:background-color .15s ease,border-color .15s ease;}
+.balcao-zona__ico{font-size:34px;color:var(--cor-principal);line-height:1;}
+.balcao-zona__texto{margin:0!important;font-size:16px;color:#1e293b;}
+.balcao-zona input[type=file]{font:inherit;font-size:15px;color:#334155;width:100%;box-sizing:border-box;}
+.balcao-zona input[type=file]::file-selector-button{font:inherit;font-weight:800;color:var(--cor-principal);background:#fff;border:2px solid var(--cor-principal);
+    border-radius:12px;padding:10px 18px;min-height:44px;margin-right:12px;cursor:pointer;}
+.balcao-zona input[type=file]:focus-visible{outline:3px solid var(--cor-principal);outline-offset:3px;border-radius:12px;}
+.balcao-zona--por-cima{background:color-mix(in srgb, var(--cor-principal) 8%, #fff);border-color:var(--cor-principal);border-style:solid;}
+@media (prefers-reduced-motion:reduce){.balcao-zona{transition:none;}}
+.balcao-ficheiros{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;}
+.balcao-ficheiros__item{display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;}
+.balcao-ficheiros__ico{font-size:22px;color:var(--cor-principal);flex-shrink:0;}
+.balcao-ficheiros__info{display:flex;flex-direction:column;min-width:0;flex:1;}
+.balcao-ficheiros__nome{font-weight:700;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.balcao-ficheiros__tam{font-size:14px;color:#475569;}
+.balcao-ficheiros__tirar{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:10px;background:none;
+    font:inherit;font-weight:700;color:#991b1b;cursor:pointer;flex-shrink:0;}
+.balcao-ficheiros__tirar:hover{background:#fef2f2;}
+.balcao-ficheiros__tirar:focus-visible{outline:3px solid #991b1b;outline-offset:1px;}
+.balcao-ficheiros__aviso{margin:8px 0 0!important;font-size:14px!important;color:#334155;}
+.balcao-ficheiros__aviso:empty{display:none;}
+.balcao-ficheiros__aviso--erro{color:#991b1b;font-weight:700;}
+
+/* Pagamento: cartões com o logótipo */
 .balcao-metodos{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .balcao-metodos legend{font-size:15px;font-weight:700;color:#1e293b;margin-bottom:8px;padding:0;}
-.balcao-metodo{display:flex;gap:12px;align-items:flex-start;border:2px solid #cbd5e1;border-radius:16px;padding:14px 16px;cursor:pointer;min-height:44px;background:#fff;}
-.balcao-metodo:has(input:checked){border-color:var(--cor-principal);background:color-mix(in srgb, var(--cor-principal) 6%, #fff);}
-.balcao-metodo:has(input:focus-visible){outline:3px solid var(--cor-principal);outline-offset:2px;}
-.balcao-metodo input{width:20px;height:20px;margin:2px 0 0;flex-shrink:0;accent-color:var(--cor-principal);}
-.balcao-metodo>span{display:flex;flex-direction:column;gap:3px;font-size:16px;}
-.balcao-metodo__nota{font-size:14px;color:#475569;line-height:1.4;}
+/* Rádio à esquerda e o nome logo à direita dele, na mesma linha (o avaliador da AMA quer o texto à direita do rádio) */
+.balcao-metodo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"radio nome logo" ". nota nota";align-items:center;gap:4px 12px;
+    border:2px solid #cbd5e1;border-radius:18px;padding:16px 18px;cursor:pointer;min-height:44px;background:#fff;
+    transition:border-color .15s ease,box-shadow .15s ease,background-color .15s ease;}
+.balcao-metodo:hover{border-color:#94a3b8;}
+.balcao-metodo:has(input:checked){border-color:var(--cor-principal);background:color-mix(in srgb, var(--cor-principal) 5%, #fff);
+    box-shadow:0 0 0 1px var(--cor-principal),0 10px 24px rgba(15,23,42,.08);}
+.balcao-metodo:has(input:focus-visible){outline:3px solid var(--cor-principal);outline-offset:3px;}
+.balcao-metodo input{grid-area:radio;width:22px;height:22px;margin:0;accent-color:var(--cor-principal);}
+.balcao-metodo__logo{grid-area:logo;height:24px;width:auto;}
+.balcao-metodo__nome{grid-area:nome;font-weight:800;font-size:16px;color:#0f172a;}
+.balcao-metodo__nota{grid-area:nota;font-size:14px;color:#475569;line-height:1.4;}
+.balcao-metodos__aviso{background:#fffbeb;border-radius:12px;padding:10px 14px;color:#713f12!important;}
+@media (prefers-reduced-motion:reduce){.balcao-metodo{transition:none;}}
 .balcao-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:#334155;cursor:pointer;}
 .balcao-check input{width:20px;height:20px;margin:2px 0 0;flex-shrink:0;accent-color:var(--cor-principal);}
 
+/* Barra do total + botão (no telemóvel fica presa ao fundo do ecrã) */
+.balcao-enviar{display:flex;align-items:center;gap:18px;margin-top:8px;padding-top:20px;border-top:1px solid #e2e8f0;}
+.balcao-enviar__total{display:flex;flex-direction:column;min-width:0;flex:1;}
+.balcao-enviar__doc{font-size:14px;color:#475569;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.balcao-enviar__total strong{white-space:nowrap;font-size:24px;color:#0f172a;font-variant-numeric:tabular-nums;line-height:1.2;}
+.balcao-enviar .balcao-botao--grande{width:auto;margin:0;padding:10px 30px;flex-shrink:0;}
+
+/* ---- Página do pedido ---- */
 .balcao-alerta{padding:14px 16px;border-radius:14px;margin-bottom:16px;font-weight:700;font-size:16px;}
 .balcao-alerta--erro{background:#fef2f2;color:#991b1b;border:1px solid #fecaca;}
 .balcao-estado{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;border-radius:18px;margin-bottom:18px;}
@@ -79,16 +158,64 @@
 .balcao-estado--erro{background:#fef2f2;color:#7f1d1d;}
 .balcao-estado--aviso{background:#fffbeb;color:#713f12;}
 .balcao-estado--neutro{background:#f1f5f9;color:#1e293b;}
-.balcao-girar{width:28px;height:28px;border-radius:50%;border:4px solid #fde68a;border-top-color:#b45309;flex-shrink:0;animation:balcao-girar 1s linear infinite;}
-@keyframes balcao-girar{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){.balcao-girar{animation-duration:3s;}}
 
-.balcao-ref{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:12px;margin:16px 0;}
-.balcao-ref>div{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:14px 18px;}
-.balcao-ref dt{font-size:14px;color:#475569;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
-.balcao-ref dd{margin:4px 0 0;font-size:26px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap;}
-.balcao-copiado{margin-left:10px;font-size:15px;color:#14532d;font-weight:700;}
-.balcao-outro{margin-top:20px;border:1px solid #e2e8f0;border-radius:16px;padding:14px 18px;}
+/* Talão Multibanco */
+.balcao-talao{border:1px solid #e2e8f0;border-radius:20px;overflow:hidden;margin:16px 0;max-width:520px;background:#fff;box-shadow:0 10px 30px rgba(15,23,42,.06);}
+.balcao-talao__topo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;background:#f8fafc;border-bottom:1px solid #e2e8f0;}
+.balcao-talao__topo img{height:24px;width:auto;}
+.balcao-talao__topo span{font-size:14px;font-weight:700;color:#475569;}
+.balcao-talao__dados{margin:0;padding:4px 20px;}
+.balcao-talao__linha{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:6px 14px;padding:14px 0;border-bottom:1px dashed #cbd5e1;}
+.balcao-talao__linha:last-child{border-bottom:0;}
+.balcao-talao__linha dt{font-size:14px;color:#475569;font-weight:700;text-transform:uppercase;letter-spacing:.5px;}
+.balcao-talao__linha dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.balcao-talao__valor{font-size:26px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:.5px;}
+.balcao-talao__prazo{margin:0!important;padding:12px 20px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:15px!important;color:#334155;}
+.balcao-talao__prazo .bi{color:var(--cor-principal);margin-right:4px;}
+.balcao-copiar{display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;
+    font:inherit;font-size:15px;font-weight:700;color:#1e293b;cursor:pointer;transition:background-color .15s ease,border-color .15s ease;}
+.balcao-copiar:hover{border-color:var(--cor-principal);color:var(--cor-principal);}
+.balcao-copiar:focus-visible{outline:3px solid var(--cor-principal);outline-offset:2px;}
+.balcao-copiar--feito,.balcao-copiar--feito:hover{background:#f0fdf4;border-color:#15803d;color:#14532d;}
+@media (prefers-reduced-motion:reduce){.balcao-copiar{transition:none;}}
+
+/* «À espera do pagamento» (ponto a pulsar) */
+.balcao-vivo{display:flex;align-items:flex-start;gap:10px;font-size:15px!important;color:#334155;margin:14px 0 0!important;}
+.balcao-vivo__ponto{width:10px;height:10px;border-radius:50%;background:#d97706;flex-shrink:0;margin-top:7px;box-shadow:0 0 0 0 rgba(217,119,6,.5);
+    animation:balcao-pulso 1.8s ease-out infinite;}
+@keyframes balcao-pulso{0%{box-shadow:0 0 0 0 rgba(217,119,6,.55)}70%{box-shadow:0 0 0 10px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
+
+/* MB WAY: telemóvel e anel dos 4 minutos */
+.balcao-mbway{display:grid;grid-template-columns:150px minmax(0,1fr);gap:30px;align-items:center;margin-bottom:6px;}
+.balcao-mbway__tel{width:150px;height:270px;border-radius:30px;background:#0f172a;padding:10px;box-sizing:border-box;box-shadow:0 18px 40px rgba(15,23,42,.25);
+    animation:balcao-vibrar 3s ease-in-out infinite;transform-origin:50% 90%;}
+.balcao-mbway__ecra{height:100%;border-radius:22px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;
+    box-sizing:border-box;text-align:center;}
+.balcao-mbway__ecra img{height:24px;width:auto;margin-bottom:8px;}
+.balcao-mbway__pedido{font-size:12px;color:#475569;font-weight:700;line-height:1.3;}
+.balcao-mbway__valor{font-size:22px;color:#0f172a;font-variant-numeric:tabular-nums;}
+.balcao-mbway__aceitar{margin-top:10px;background:#d6001c;color:#fff;font-weight:800;font-size:13px;padding:8px 18px;border-radius:999px;}
+.balcao-mbway__tel--parado{animation:none;opacity:.55;}
+@keyframes balcao-vibrar{0%,78%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}83%{transform:rotate(4deg)}86%{transform:rotate(-3deg)}89%{transform:rotate(3deg)}92%{transform:rotate(0)}}
+.balcao-mbway__texto h2{margin-bottom:8px;}
+.balcao-anel{position:relative;width:112px;height:112px;margin:16px 0 4px;}
+.balcao-anel svg{transform:rotate(-90deg);display:block;}
+.balcao-anel__fundo{fill:none;stroke:#e2e8f0;stroke-width:9;}
+.balcao-anel__progresso{fill:none;stroke:var(--cor-principal);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset 1s linear;}
+.balcao-anel--fim .balcao-anel__progresso{stroke:#b91c1c;}
+.balcao-anel__tempo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;}
+.balcao-anel__tempo span{font-size:26px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;}
+.balcao-anel__tempo small{font-size:12px;color:#475569;font-weight:700;}
+.balcao-mbway__fim{margin-top:12px;padding:14px 16px;border-radius:16px;background:#fffbeb;color:#713f12;}
+.balcao-mbway__fim p{margin:0;}
+@media (prefers-reduced-motion:reduce){
+    .balcao-mbway__tel{animation:none;}
+    .balcao-vivo__ponto{animation:none;}
+    .balcao-anel__progresso{transition:none;}
+}
+
+/* «Pagar de outra forma» */
+.balcao-outro{margin-top:22px;border:1px solid #e2e8f0;border-radius:16px;padding:14px 18px;}
 .balcao-outro__titulo{margin:0 0 14px;font-size:17px;font-weight:800;color:var(--cor-principal);}
 .balcao-outro[data-recolher="1"] .balcao-outro__titulo{margin:0;}
 .balcao-outro__corpo:not([hidden]){display:block;}
@@ -100,25 +227,69 @@
 .balcao-outro__botao[aria-expanded="true"] .bi{transform:rotate(180deg);}
 @media (prefers-reduced-motion:reduce){.balcao-outro__botao .bi{transition:none;}}
 .balcao-atualizar{margin-top:16px;}
-.balcao-etq{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:14px;}
+
+/* Etiquetas */
+.balcao-etq{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-weight:700;font-size:14px;line-height:1.5;}
 .balcao-etq--ok{background:#dcfce7;color:#14532d;}
 .balcao-etq--aviso{background:#fef3c7;color:#713f12;}
 .balcao-etq--erro{background:#fee2e2;color:#7f1d1d;}
-.balcao-etq--neutro{background:#e2e8f0;color:#1e293b;}
+.balcao-etq--neutro{background:#eef2f6;color:#1e293b;}
+.balcao-etq--preco{background:color-mix(in srgb, var(--cor-principal) 10%, #fff);color:color-mix(in srgb, var(--cor-principal) 85%, #000);}
+
+/* Linha do tempo do pedido */
+.balcao-linha{list-style:none;margin:0;padding:0;}
+.balcao-linha__passo{position:relative;display:grid;grid-template-columns:30px 1fr;gap:12px;padding-bottom:18px;}
+.balcao-linha__passo:last-child{padding-bottom:0;}
+.balcao-linha__passo:not(:last-child)::before{content:"";position:absolute;left:14px;top:32px;bottom:2px;width:2px;background:#e2e8f0;}
+.balcao-linha__passo--ok:not(:last-child)::before{background:#86efac;}
+.balcao-linha__marca{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:15px;box-sizing:border-box;
+    background:#fff;border:2px solid #cbd5e1;color:#475569;}
+.balcao-linha__passo--ok .balcao-linha__marca{background:#15803d;border-color:#15803d;color:#fff;}
+.balcao-linha__passo--agora .balcao-linha__marca{background:color-mix(in srgb, var(--cor-principal) 10%, #fff);border-color:var(--cor-principal);color:var(--cor-principal);
+    box-shadow:0 0 0 4px color-mix(in srgb, var(--cor-principal) 14%, transparent);}
+.balcao-linha__passo--falhou .balcao-linha__marca{background:#b91c1c;border-color:#b91c1c;color:#fff;}
+.balcao-linha__passo--saltado .balcao-linha__marca{background:#f1f5f9;border-color:#cbd5e1;color:#64748b;}
+.balcao-linha__texto{display:flex;flex-direction:column;padding-top:4px;min-width:0;}
+.balcao-linha__titulo{font-weight:700;color:#0f172a;font-size:15.5px;line-height:1.35;}
+.balcao-linha__passo--futuro .balcao-linha__titulo,.balcao-linha__passo--saltado .balcao-linha__titulo{color:#475569;font-weight:600;}
+.balcao-linha__passo--agora .balcao-linha__titulo{color:var(--cor-principal);}
+.balcao-linha__detalhe{font-size:14px;color:#475569;line-height:1.4;}
 
 @media (max-width:900px){
-    .balcao-grelha{grid-template-columns:1fr;}
+    .balcao-grelha{grid-template-columns:minmax(0,1fr);}
     .balcao-lado{position:static;}
+    /* A barra do total fica presa ao fundo do ecrã enquanto se preenche o formulário. Como numa caixa de pagamento, a
+       barra de navegação de baixo do site sai enquanto há este formulário (senão ficavam duas barras empilhadas). */
+    .balcao-enviar{position:sticky;bottom:0;z-index:20;margin:8px -22px -22px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));
+        background:#fff;border-top:1px solid #e2e8f0;box-shadow:0 -10px 24px rgba(15,23,42,.08);border-radius:0 0 20px 20px;}
+    body:has(.balcao-enviar) .bottom-app-nav{display:none;}
+    body:has(.balcao-enviar) .voltar-topo{bottom:calc(96px + env(safe-area-inset-bottom, 0px));}
 }
 @media (max-width:700px){
     .balcao-hero{padding:56px 0 96px;}
     .balcao-hero h1{font-size:clamp(28px,8vw,38px);}
     .balcao-hero p{font-size:16px;}
     .balcao-card,.balcao-lado{padding:22px 18px;border-radius:20px;}
-    .balcao-doc{padding:20px;}
+    .balcao-enviar{margin:8px -18px -22px;}
+    .balcao-enviar .balcao-botao--grande{padding:10px 20px;font-size:17px;}
+    .balcao-docs__linha{gap:14px;padding:16px 8px;margin:0 -8px;}
+    .balcao-docs__ico{width:44px;height:44px;font-size:21px;border-radius:12px;}
+    .balcao-docs__nome{font-size:17px;}
+    .balcao-talao__linha{grid-template-columns:1fr;}
+    .balcao-talao__valor{font-size:24px;}
+    .balcao-mbway{grid-template-columns:1fr;justify-items:center;text-align:center;gap:20px;}
+    .balcao-mbway__tel{width:130px;height:230px;}
+    .balcao-anel{margin:16px auto 4px;}
+    .balcao-mbway .balcao-vivo{justify-content:center;}
+    .balcao-mbway .balcao-acoes{justify-content:center;}
+}
+@media (max-width:700px){
     .balcao-metodos{grid-template-columns:1fr;}
-    .balcao-ref{grid-template-columns:1fr 1fr;}
-    .balcao-ref>div:nth-child(2){grid-column:1/-1;grid-row:1;}
-    .balcao-ref dd{font-size:24px;}
-    .balcao-lista{grid-template-columns:1fr;}
+}
+@media (max-width:480px){
+    /* Ecrã estreito: o logótipo passa para debaixo do nome (ao lado não cabe e tapava o texto) */
+    .balcao-metodo{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"radio nome" ". logo" ". nota";}
+    .balcao-metodo__logo{justify-self:start;margin:4px 0 2px;}
+    .balcao-enviar{gap:12px;}
+    .balcao-enviar__total strong{font-size:22px;}
 }

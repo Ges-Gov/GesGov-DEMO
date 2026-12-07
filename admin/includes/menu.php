@@ -95,9 +95,6 @@ function menuAdminDefinicao(array $badges = []): array
              'dica' => 'Mensagens enviadas pelo formulário da página Contactos'],
             ...($badgeSugestoes !== null ? [['chave' => 'sugestoes', 'rotulo' => 'Sugestões', 'href' => 'sugestoes.php', 'icone' => 'bi-lightbulb', 'site' => '/sugestoes.php',
              'badge' => $badgeSugestoes, 'dica' => 'Sugestões enviadas pelo formulário do site']] : []),
-            ['chave' => 'requerimentos', 'rotulo' => 'Requerimentos', 'href' => 'requerimentos.php', 'icone' => 'bi-file-earmark-check', 'site' => '/requerimentos.php', 'badge' => $badgeRequerimentos,
-             'rel' => ['ver_requerimento.php'], 'dica' => 'Pedidos de documentos feitos online (Balcão Virtual)',
-             'se' => temaConfig('balcao_virtual_ativo', '0') === '1'],   /* 20/11/2026: escondido enquanto o Balcão Virtual não está ligado */
             ['chave' => 'marcacoes', 'rotulo' => 'Marcações', 'href' => 'marcacoes.php', 'icone' => 'bi-calendar-check',
              'rel' => ['ver_marcacao.php'], 'dica' => 'Marcações de atendimento e requisições de espaços ou equipamento'],
             ['chave' => 'reservas', 'rotulo' => 'Reservas de espaços', 'href' => 'reservas.php', 'icone' => 'bi-calendar2-check', 'site' => '/reservas.php', 'badge' => $badgeReservas,
@@ -107,16 +104,16 @@ function menuAdminDefinicao(array $badges = []): array
             ['sub' => 'Balcão'],
             ['chave' => 'modelos_requerimentos', 'rotulo' => 'Modelos de requerimento', 'href' => 'modelos-requerimentos.php', 'icone' => 'bi-folder2-open',
              'dica' => 'Formulários em PDF que os cidadãos podem descarregar'],
-            ['chave' => 'balcao_documentos', 'rotulo' => 'Documentos do Balcão', 'href' => 'balcao-documentos.php', 'icone' => 'bi-journal-check',
-             'se' => is_file(__DIR__ . '/../balcao-documentos.php') && temaConfig('balcao_virtual_ativo', '0') === '1',
-             'dica' => 'O que os fregueses podem pedir no Balcão Virtual, prazos e taxas (da Faturação)'],
-            ['chave' => 'faturacao', 'rotulo' => 'Pagamentos', 'href' => 'faturacao.php', 'icone' => 'bi-receipt', 'badge' => $badgeFaturacao,
-             'se' => is_file(__DIR__ . '/../faturacao.php') && temaConfig('balcao_virtual_ativo', '0') === '1',
-             'dica' => 'Pagamentos dos pedidos do Balcão Virtual (referências Multibanco e MB WAY) e faturas-recibo'],
-            /* 07/12/2026: ligação do Balcão Virtual à Faturação GesGov — só a GesGov (liga o balcão e põe a chave da API) */
-            ['chave' => 'balcao_configuracao', 'rotulo' => 'Balcão Virtual (GesGov)', 'href' => 'balcao-configuracao.php', 'icone' => 'bi-plug',
-             'se' => is_file(__DIR__ . '/../balcao-configuracao.php') && function_exists('isGesGov') && isGesGov(),
-             'dica' => 'Ligar ou desligar o Balcão Virtual e a ligação à Faturação (só GesGov)'],
+            /* 07/12/2026: uma só entrada para o Balcão Virtual — os pedidos (requerimentos), os documentos, os pagamentos e a
+               ligação à Faturação (só GesGov) são separadores dentro dela (includes/balcao_abas.php). Com o balcão
+               desligado só a GesGov a vê, e abre na ligação (é aí que se liga). 20/11/2026: os requerimentos ficam
+               escondidos enquanto o Balcão Virtual não está ligado. */
+            ['chave' => 'balcao', 'rotulo' => 'Balcão Virtual', 'icone' => 'bi-shop-window', 'site' => '/balcao-virtual.php',
+             'href' => temaConfig('balcao_virtual_ativo', '0') === '1' || !is_file(__DIR__ . '/../balcao-configuracao.php') ? 'requerimentos.php' : 'balcao-configuracao.php',
+             'badge' => $badgeRequerimentos + $badgeFaturacao,
+             'rel' => ['requerimentos.php', 'ver_requerimento.php', 'balcao-documentos.php', 'faturacao.php', 'balcao-configuracao.php'],
+             'se' => temaConfig('balcao_virtual_ativo', '0') === '1' || (function_exists('isGesGov') && isGesGov() && is_file(__DIR__ . '/../balcao-configuracao.php')),
+             'dica' => 'Pedidos de documentos feitos online, o que se pode pedir, os pagamentos e as faturas-recibo'],
             ['sub' => 'Transparência'],
             ['chave' => 'recursos_humanos', 'rotulo' => 'Recursos humanos', 'href' => 'recursos-humanos.php', 'icone' => 'bi-person-vcard', 'site' => '/recursos-humanos.php',
              'dica' => 'Mapa de pessoal e documentos de recursos humanos'],

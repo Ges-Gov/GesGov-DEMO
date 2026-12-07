@@ -5,9 +5,10 @@
  * ou preços novos criam-se lá); aqui guarda-se uma cópia para mostrar no site, atualizada com «Atualizar preços».
  */
 $adminPageTitle = "Documentos do Balcão Virtual";
-$adminActive = "balcao_documentos";
+$adminActive = "balcao";
 require_once "includes/header.php";
 require_once __DIR__ . "/../includes/faturacao_api.php";
+require_once __DIR__ . "/includes/balcao_abas.php";
 
 $erro = '';
 $msg = isset($_GET['ok']) ? 'Gravado.' : '';

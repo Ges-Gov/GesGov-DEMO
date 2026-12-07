@@ -5,10 +5,11 @@
  * Configuração → Integrações, aplicação «Balcão Virtual»). A chave fica só na base de dados do site e nunca se mostra.
  */
 $adminPageTitle = "Balcão Virtual — ligação à Faturação";
-$adminActive = "balcao_configuracao";
+$adminActive = "balcao";
 require_once "includes/header.php";
 require_once __DIR__ . "/../includes/faturacao_api.php";
 requireGesGov();
+require_once __DIR__ . "/includes/balcao_abas.php";
 
 $msg = '';
 $erro = '';

@@ -231,7 +231,8 @@ function balcaoPedirPagamento(PDO $pdo, array $req, string $metodo, ?string $tel
             'nome' => $req['nome'], 'nif' => $req['nif'] ?: null, 'email' => $req['email'] ?: null,
             'telemovel' => $req['telefone'] ?: null, 'autoriza_sms' => !empty($dados['autoriza_sms']),
         ], fn($v) => $v !== null),
-        'linhas' => [['taxa' => (string)$taxa, 'quantidade' => 1]],
+        // a Faturação junta a descrição à designação da taxa na linha da fatura-recibo («Taxa — Atestado de residência»)
+        'linhas' => [['taxa' => (string)$taxa, 'quantidade' => 1, 'descricao' => mb_substr($req['tipo'], 0, 120)]],
         'metodo' => $metodo === 'MBWAY' ? 'MBWAY' : 'MULTIBANCO',
         'telemovel_mbway' => $metodo === 'MBWAY' ? $telemovelMbway : null,
         'callback_url' => balcaoAvisoUrl(),
@@ -296,6 +297,33 @@ function balcaoEstadoPagamento(array $req): array
                 : ['Recusado — valor a devolver', 'erro'];
     }
     return [(string)$req['pagamento_estado'], 'neutro'];
+}
+
+/**
+ * Estado do pedido e do pagamento numa só etiqueta, para a lista do backoffice (07/12/2026).
+ * Devolve [texto, classe, ícone]; classes: novo · info · aviso · ok · erro · neutro.
+ */
+function balcaoEstadoPedido(array $req): array
+{
+    $pag = (string)($req['pagamento_estado'] ?? '');
+    $estado = (string)($req['estado'] ?? '');
+    $aberto = in_array($estado, ['pendente', 'em_analise'], true);
+    if ($pag === 'RECUSADO') {
+        return (balcaoDados($req)['api']['recusa']['devolucao']['estado'] ?? '') === 'DEVOLVIDO'
+            ? ['Recusado · valor devolvido', 'neutro', 'bi-x-circle'] : ['Recusado · valor a devolver', 'erro', 'bi-arrow-counterclockwise'];
+    }
+    if ($estado === 'cancelado' || $pag === 'CANCELADO') return ['Cancelado', 'neutro', 'bi-slash-circle'];
+    if ($aberto && $pag === 'ERRO') return ['Pagamento por gerar', 'erro', 'bi-exclamation-triangle'];
+    if ($aberto && in_array($pag, ['A_AGUARDAR_PAGAMENTO', 'PENDENTE'], true)) return ['À espera de pagamento', 'aviso', 'bi-hourglass-split'];
+    $pago = $pag === 'PAGO' ? ' · pago' : '';
+    switch ($estado) {
+        case 'pendente': return ['Por tratar' . $pago, 'novo', 'bi-inbox'];
+        case 'em_analise': return ['Em análise' . $pago, 'info', 'bi-search'];
+        case 'deferido': return ['Deferido', 'ok', 'bi-check-circle'];
+        case 'concluido': return ['Concluído', 'ok', 'bi-check2-all'];
+        case 'indeferido': return ['Recusado', 'neutro', 'bi-x-circle'];
+    }
+    return [str_replace('_', ' ', $estado), 'neutro', 'bi-circle'];
 }
 
 /** Email à junta (endereço das notificações do site). Sem SMTP configurado não faz nada. */
