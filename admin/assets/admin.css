@@ -1486,3 +1486,8 @@ a.dash-kpi-card:hover::after { color: var(--cor-principal); transform: translate
 .balcao-pagamento-box dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0; }
 .balcao-pagamento-box dt { font-weight: 700; color: #334155; }
 .balcao-pagamento-box dd { margin: 0; }
+
+/* Mensagens de sucesso/erro do backoffice (as classes só tinham estilo no site público: apareciam como texto solto) */
+.alerta-sucesso, .alerta-erro { margin: 0 0 16px; padding: 12px 16px; border-radius: 10px; border: 1px solid; font-weight: 600; line-height: 1.45; }
+.alerta-sucesso { background: #dcfce7; border-color: #86efac; color: #14532d; }
+.alerta-erro { background: #fee2e2; border-color: #fca5a5; color: #7f1d1d; }

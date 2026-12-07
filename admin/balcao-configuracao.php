@@ -46,8 +46,8 @@ $aviso = balcaoAvisoUrl() ?? ('https://' . ($_SERVER['HTTP_HOST'] ?? 'site') . '
     <p>O Balcão Virtual pede os pagamentos à Faturação da junta (referência Multibanco ou MB WAY). Quando o freguês paga,
         a Faturação emite a fatura-recibo e avisa este site. Desligado, o Balcão Virtual não aparece no site nem no menu.</p>
 
-    <?php if ($msg): ?><div class="alerta-sucesso"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
-    <?php if ($erro): ?><div class="alerta-erro"><?= htmlspecialchars($erro) ?></div><?php endif; ?>
+    <?php if ($msg): ?><div class="alerta-sucesso" role="status"><?= htmlspecialchars($msg) ?></div><?php endif; ?>
+    <?php if ($erro): ?><div class="alerta-erro" role="alert"><?= htmlspecialchars($erro) ?></div><?php endif; ?>
 
     <form method="POST">
         <input type="hidden" name="acao" value="gravar">
