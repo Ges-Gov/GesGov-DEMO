@@ -58,7 +58,14 @@ try {
         )
     ")->fetchColumn();
 } catch (Throwable $e) {
-    $badgeRequerimentos = 0;
+    // 07/12/2026: modelo novo (Balcão Virtual com a Faturação GesGov, migração 097) — pedidos por tratar: novos e já
+    // pagos ou gratuitos (os que esperam pelo pagamento não contam: a junta só os trata depois de pagos)
+    try {
+        $badgeRequerimentos = (int) $pdo->query("SELECT COUNT(*) FROM requerimentos WHERE estado = 'pendente'
+            AND (pagamento_estado IS NULL OR pagamento_estado = 'PAGO')")->fetchColumn();
+    } catch (Throwable $e2) {
+        $badgeRequerimentos = 0;
+    }
 }
 $badgeFaturacao = 0;
 try {
@@ -66,7 +73,13 @@ try {
         SELECT COUNT(*) FROM pagamentos WHERE estado = 'pendente'
     ")->fetchColumn();
 } catch (Throwable $e) {
-    $badgeFaturacao = 0;
+    // 07/12/2026: modelo novo — pagamentos que pedem atenção (por gerar, ou pagos e recusados com o valor por devolver)
+    try {
+        $badgeFaturacao = (int) $pdo->query("SELECT COUNT(*) FROM requerimentos WHERE pagamento_estado = 'ERRO'
+            OR (pagamento_estado = 'RECUSADO' AND pagamento_dados NOT LIKE '%\"DEVOLVIDO\"%')")->fetchColumn();
+    } catch (Throwable $e2) {
+        $badgeFaturacao = 0;
+    }
 }
 $badgeMensagens = 0;
 try { $badgeMensagens = (int)$pdo->query("SELECT COUNT(*) FROM contactos_mensagens WHERE lida = 0")->fetchColumn(); } catch (Throwable $e) {}
@@ -133,7 +146,7 @@ $menuLink = function (array $i, bool $topo = false): string {
     <link rel="preload" href="/assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/montserrat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fonte.css?v=20261013a">
-    <link rel="stylesheet" href="assets/admin.css?v=20261120d">
+    <link rel="stylesheet" href="assets/admin.css?v=20261207">
     <link rel="stylesheet" href="assets/admin-ui.css?v=20261113">
     <script src="assets/admin-ui.js?v=20261113" defer></script>
 </head>

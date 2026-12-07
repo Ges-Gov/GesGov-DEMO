@@ -316,6 +316,10 @@ $sepBgImg = !empty($fundoSeparadorPagina)
 
 <a href="/protecao-dados.php">Proteção de Dados</a>
 
+<?php if (function_exists('temaConfig') && temaConfig('balcao_virtual_ativo', '0') === '1' && is_file(__DIR__ . '/../balcao-virtual.php')): /* Balcão Virtual com pagamentos, 07/12/2026 */ ?>
+<a href="/balcao-virtual.php">Balcão Virtual</a>
+<?php endif; ?>
+
 
                          <!-- Transparência temporariamente oculto do menu Junta Virtual (23/10/2026; a página continua a existir): <a href="/transparencia.php">Transparência</a> -->
                         <!-- Balcão Virtual temporariamente oculto (ainda não disponível ao público): <a href="/minha-area.php">Balcão Virtual</a> -->

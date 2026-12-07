@@ -4,6 +4,19 @@ require_once "../includes/db.php";
 
 $id = $_GET['id'] ?? null;
 
+// Balcão Virtual (07/12/2026): um pedido com pagamento não se elimina (a cobrança e a fatura-recibo na Faturação
+// ficam ligadas a este código); recusa-se (Indeferido) e fica no histórico
+try {
+    $s = $pdo->prepare("SELECT pagamento_estado FROM requerimentos WHERE id = ?");
+    $s->execute([$id]);
+    if (($s->fetchColumn() ?: null) !== null) {
+        header("Location: ver_requerimento.php?id=" . (int)$id);
+        exit;
+    }
+} catch (Throwable $e) {
+    // sem a migração 097 não há pagamentos
+}
+
 if ($id) {
     $stmt = $pdo->prepare("SELECT ficheiro FROM requerimentos_ficheiros WHERE requerimento_id = ?");
     $stmt->execute([$id]);

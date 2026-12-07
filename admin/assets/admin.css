@@ -1475,3 +1475,14 @@ a.dash-kpi-card:hover::after { color: var(--cor-principal); transform: translate
 .dash-kpi-card.danger .dash-kpi-icon { background: #fee2e2; color: #b91c1c; }
 .dash-kpi-card.danger strong, .dash-kpi-card.danger em { color: #b91c1c; }
 .dash-kpi-card strong.dash-kpi-texto { font-size: 18px; line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Balcão Virtual (07/12/2026): estado do pagamento dos pedidos (vem da Faturação GesGov) */
+.estado-pag-ok { background: #dcfce7; color: #14532d; }
+.estado-pag-aviso { background: #fef3c7; color: #713f12; }
+.estado-pag-erro { background: #fee2e2; color: #7f1d1d; }
+.estado-pag-neutro { background: #e2e8f0; color: #1e293b; }
+.estado-cancelado { background: #e2e8f0; color: #1e293b; }
+.balcao-pagamento-box { border-left: 4px solid var(--cor-principal); }
+.balcao-pagamento-box dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 10px 0; }
+.balcao-pagamento-box dt { font-weight: 700; color: #334155; }
+.balcao-pagamento-box dd { margin: 0; }

@@ -2,6 +2,9 @@
 $adminPageTitle = "Requerimentos";
 $adminActive = "requerimentos";
 require_once "includes/header.php";
+if (is_file(__DIR__ . "/../includes/faturacao_api.php")) {
+    require_once __DIR__ . "/../includes/faturacao_api.php";
+}
 
 $estado = $_GET['estado'] ?? '';
 
@@ -54,10 +57,16 @@ $requerimentos = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <span class="estado-badge estado-<?= htmlspecialchars($r['estado']) ?>">
                         <?= htmlspecialchars(str_replace('_', ' ', $r['estado'])) ?>
                     </span>
+                    <?php if (($r['pagamento_estado'] ?? null) !== null && function_exists('balcaoEstadoPagamento')): /* Balcão Virtual, 07/12/2026 */ ?>
+                        <?php [$rotPag, $clsPag] = balcaoEstadoPagamento($r); ?>
+                        <br><span class="estado-badge estado-pag-<?= htmlspecialchars($clsPag) ?>" style="margin-top:4px"><?= htmlspecialchars($rotPag) ?></span>
+                    <?php endif; ?>
                 </td>
                 <td>
                     <a class="btn secondary" href="ver_requerimento.php?id=<?= $r['id'] ?>">Ver</a>
+                    <?php if (($r['pagamento_estado'] ?? null) === null): ?>
                     <a class="btn danger" href="eliminar_requerimento.php?id=<?= $r['id'] ?>" onclick="return confirm('Eliminar este requerimento e os ficheiros anexados?')">Eliminar</a>
+                    <?php endif; ?>
                 </td>
             </tr>
         <?php endforeach; ?>
