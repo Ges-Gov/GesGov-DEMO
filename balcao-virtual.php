@@ -8,6 +8,7 @@
  * balcao-virtual.php?documento=ID     formulário do pedido → balcao-pedido.php (referência MB / MB WAY / estado)
  */
 require_once "includes/db.php";
+require_once __DIR__ . "/includes/seguranca.php";   // nomes aleatórios e verificação dos anexos (09/12/2026)
 require_once __DIR__ . "/includes/tema.php";
 require_once __DIR__ . "/includes/validacao.php";
 require_once __DIR__ . "/includes/faturacao_api.php";
@@ -139,9 +140,9 @@ if ($ativo && $doc && $_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!is_dir($pasta)) mkdir($pasta, 0755, true);
             foreach ($_FILES['ficheiros']['tmp_name'] as $i => $tmp) {
                 $original = (string)($_FILES['ficheiros']['name'][$i] ?? '');
-                $ext = strtolower(pathinfo($original, PATHINFO_EXTENSION));
-                if ($original === '' || !in_array($ext, $permitidas, true) || ($_FILES['ficheiros']['size'][$i] ?? 0) > 10 * 1024 * 1024) continue;
-                $novo = 'req_' . $reqId . '_' . time() . '_' . $i . '.' . $ext;
+                $ext = ($original === '' || $i >= 5) ? null : ficheiroEnviadoValido($tmp, $original, (int)($_FILES['ficheiros']['size'][$i] ?? 0), $permitidas);   // pelo conteúdo, até 10 MB, no máximo 5 (09/12/2026)
+                if ($ext === null) continue;
+                $novo = nomeFicheiroAleatorio('req', $ext);   // nome impossível de adivinhar; só abre pelo backoffice (09/12/2026)
                 if (move_uploaded_file($tmp, $pasta . $novo)) {
                     $pdo->prepare("INSERT INTO requerimentos_ficheiros (requerimento_id, ficheiro, nome_original) VALUES (?, ?, ?)")->execute([$reqId, $novo, $original]);
                 }
