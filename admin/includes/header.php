@@ -149,6 +149,8 @@ $menuLink = function (array $i, bool $topo = false): string {
     <link rel="stylesheet" href="assets/admin.css?v=20261207c">
     <link rel="stylesheet" href="assets/admin-ui.css?v=20261113">
     <script src="assets/admin-ui.js?v=20261113" defer></script>
+    <link rel="stylesheet" href="assets/escolher-imagem.css?v=20261216">
+    <script src="assets/escolher-imagem.js?v=20261216" defer></script>
 </head>
 
 <body>
