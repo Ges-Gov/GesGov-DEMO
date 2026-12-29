@@ -4,6 +4,9 @@
  * Licença GG-GESGOVDEMO-53CC2849 — uso exclusivo de: GesGov (site de demonstração).
  * Proibida a cópia, modificação, redistribuição ou venda sem autorização escrita da GesGov.
  */
+require_once __DIR__ . '/../../includes/protecao_sessao.php';   // 29/12/2026: só alterações começadas no próprio site
+protegerSessao();   // antes da sessão: um pedido recusado não a pode trocar por outra
+cookieDeSessao();
 session_start();
 
 if (!isset($_SESSION['admin'])) {
